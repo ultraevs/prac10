@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Travel Notes — мини-лендинг</title>
+  <meta name="description" content="Небольшой адаптивный сайт для практики деплоя: карточки, фильтр, форма, JS." />
+  <meta name="keywords" content="деплой, GitHub Pages, HTML, CSS, JavaScript, практика" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Travel Notes — мини-лендинг" />
+  <meta property="og:description" content="Демо-проект для Практики №10: подготовка, проверка, деплой." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="images/favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header__row">
+      <a class="logo" href="#">TravelNotes</a>
+
+      <nav class="nav" aria-label="Главное меню">
+        <a class="nav__link" href="#places">Места</a>
+        <a class="nav__link" href="#tips">Советы</a>
+        <a class="nav__link" href="#contact">Контакты</a>
+      </nav>
+
+      <button class="btn btn--ghost" id="themeBtn" type="button" aria-label="Переключить тему">
+        Тема: <span id="themeLabel">light</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title">Мини-лендинг для деплоя</h1>
+          <p class="hero__subtitle">
+            Адаптивная страница с карточками, фильтром и формой. Подходит для GitHub Pages / Netlify.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="#places">Смотреть места</a>
+            <a class="btn btn--ghost" href="#contact">Оставить заявку</a>
+          </div>
+
+          <p class="note" id="buildNote">
+            Проверка: <span class="badge" id="statusBadge">готово к деплою</span>
+          </p>
+        </div>
+
+        <div class="hero__image">
+          <img
+            src="images/hero.webp"
+            alt="Пейзаж для путешествий"
+            loading="lazy"
+            width="640"
+            height="420"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FILTER + CARDS -->
+    <section class="section" id="places">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Подборка мест</h2>
+
+          <div class="filter">
+            <label class="label" for="filterSelect">Фильтр:</label>
+            <select id="filterSelect" class="select">
+              <option value="all">Все</option>
+              <option value="city">Город</option>
+              <option value="nature">Природа</option>
+              <option value="sea">Море</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid" id="cards">
+          <article class="card" data-tag="city">
+            <img src="images/card1.webp" alt="Городская прогулка" loading="lazy" />
+            <div class="card__body">
+              <h3 class="card__title">Городской маршрут</h3>
+              <p class="card__text">Кафе, музеи и вечерние огни — идеальный план на выходные.</p>
+              <button class="btn btn--small" type="button">Открыть</button>
+            </div>
+          </article>
+
+          <article class="card" data-tag="nature">
+            <img src="images/card2.webp" alt="Горы и тропы" loading="lazy" />
+            <div class="card__body">
+              <h3 class="card__title">Тропа в горах</h3>
+              <p class="card__text">Лёгкий хайк, свежий воздух и красивые виды.</p>
+              <button class="btn btn--small" type="button">Открыть</button>
+            </div>
+          </article>
+
+          <article class="card" data-tag="sea">
+            <img src="images/card3.webp" alt="Пляж и море" loading="lazy" />
+            <div class="card__body">
+              <h3 class="card__title">Морской день</h3>
+              <p class="card__text">Пляж, прогулка по набережной и закат.</p>
+              <button class="btn btn--small" type="button">Открыть</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section class="section section--muted" id="tips">
+      <div class="container">
+        <h2 class="section__title">3 совета перед поездкой</h2>
+        <ul class="list">
+          <li>Сожми картинки (TinyPNG / WebP) — сайт станет быстрее.</li>
+          <li>Проверь адаптив в DevTools (телефон/планшет).</li>
+          <li>Проверь HTML через W3C Validator — меньше ошибок на деплое.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2 class="section__title">Форма заявки</h2>
+
+        <form class="form" id="contactForm">
+          <label class="label" for="name">Имя</label>
+          <input class="input" id="name" type="text" placeholder="Например: Иван" required />
+
+          <label class="label" for="email">Email</label>
+          <input class="input" id="email" type="email" placeholder="name@mail.com" required />
+
+          <button class="btn" type="submit">Отправить</button>
+
+          <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__row">
+      <p class="footer__text">© 2025 TravelNotes. Практика №10 — деплой.</p>
+      <a class="footer__link" href="#top">Наверх</a>
+    </div>
+  </footer>
+</body>
+</html>
